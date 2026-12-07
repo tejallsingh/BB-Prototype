@@ -1,4 +1,5 @@
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
@@ -190,7 +191,19 @@ ${JSON.stringify(alerts, null, 2)}`;
     }
   });
 
-  if (process.env.NODE_ENV !== 'production') {
+  // Return JSON 404 for unknown API routes instead of SPA HTML
+  app.all('/api/*', (_req, res) => {
+    res.status(404).json({ ok: false, error: 'API route not found.' });
+  });
+
+  const distPath = path.resolve(__dirname, 'dist');
+  const distIndex = path.join(distPath, 'index.html');
+  const isDevLifecycle =
+    process.env.npm_lifecycle_event === 'dev' || process.env.DISABLE_HMR === 'true';
+  const useViteDev =
+    process.env.NODE_ENV !== 'production' && (isDevLifecycle || !fs.existsSync(distIndex));
+
+  if (useViteDev) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
@@ -198,10 +211,13 @@ ${JSON.stringify(alerts, null, 2)}`;
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.resolve(__dirname, 'dist');
     app.use(express.static(distPath));
     app.get('*', (_req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+      if (!fs.existsSync(distIndex)) {
+        res.status(503).send('Application build not found. Run npm run build first.');
+        return;
+      }
+      res.sendFile(distIndex);
     });
   }
 

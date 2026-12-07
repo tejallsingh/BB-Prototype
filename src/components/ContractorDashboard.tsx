@@ -220,12 +220,12 @@ export function ContractorDashboard() {
                 onChange={(e) => setNewTrade(e.target.value)}
                 className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-[#FAFAFA] text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#1565C0]"
               >
-                <option>Mason</option>
-                <option>Bar Bender</option>
-                <option>Carpenter</option>
-                <option>Helper</option>
-                <option>Electrician</option>
-                <option>Welder</option>
+                <option value="Labourer">Labourer</option>
+                <option value="Mason">Mason</option>
+                <option value="Electrician">Electrician</option>
+                <option value="Carpenter">Carpenter</option>
+                <option value="Painter">Painter</option>
+                <option value="Bar Bender">Bar Bender</option>
               </select>
             </div>
 

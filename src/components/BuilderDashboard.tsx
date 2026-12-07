@@ -12,10 +12,12 @@ import {
 } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
 import { AttendanceAnalyticsChart } from './AttendanceAnalyticsChart';
+import { WorkforceDistributionPieChart } from './WorkforceDistributionPieChart';
 
 export function BuilderDashboard() {
   const {
     sites,
+    workers,
     issues,
     alerts,
     attendanceSeries,
@@ -285,8 +287,15 @@ export function BuilderDashboard() {
         </section>
       )}
 
-      {/* Interactive Analytics Chart */}
-      <AttendanceAnalyticsChart data={attendanceSeries} sites={sites} />
+      {/* Interactive Analytics Charts */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+        <div className="xl:col-span-7">
+          <AttendanceAnalyticsChart data={attendanceSeries} sites={sites} />
+        </div>
+        <div className="xl:col-span-5 flex flex-col">
+          <WorkforceDistributionPieChart workers={workers} sites={sites} />
+        </div>
+      </div>
 
       {/* Site Overview Table */}
       <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">

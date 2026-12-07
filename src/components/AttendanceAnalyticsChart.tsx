@@ -26,7 +26,7 @@ export function AttendanceAnalyticsChart({ data, sites }: AttendanceAnalyticsCha
   const groupW = innerW / data.length;
 
   return (
-    <div className="bg-white border border-slate-200 rounded-xl p-6">
+    <div className="bg-white border border-slate-200 rounded-xl p-6 h-full">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-slate-100">
         <div>
           <h3 className="text-lg font-semibold text-slate-900">
